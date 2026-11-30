@@ -1,9 +1,9 @@
 git.sr.ht/~jackmordaunt/go-toast v1.1.2 h1:/yrfI55LRt1M7H1vkaw+NaH1+L1CDxrqDltwm5euVuE=
 git.sr.ht/~jackmordaunt/go-toast v1.1.2/go.mod h1:jA4OqHKTQ4AFBdwrSnwnskUIIS3HYzlJSgdzCKqfavo=
-github.com/aaronland/go-roster v1.0.0 h1:FRDGrTqsYySKjWnAhbBGXyeGlI/o5/t9FZYCbUmyQtI=
-github.com/aaronland/go-roster v1.0.0/go.mod h1:KIsYZgrJlAsyb9LsXSCvlqvbcCBVjCSqcQiZx42i9ro=
-github.com/aaronland/gomail-sender v1.0.1 h1:SrXsZmorKgeWWf7O20063GjVQAw7x+/A3w97B4EePAI=
-github.com/aaronland/gomail-sender v1.0.1/go.mod h1:Cl0XMpTMcCKSxbUIlzj61allbbig+Qe3GO0YzLPgASg=
+github.com/aaronland/go-roster/v2 v2.0.0 h1:0+gfvFZD+vApuvXcRLqVyS2svJsBT2Gcf1x25/Qq0HA=
+github.com/aaronland/go-roster/v2 v2.0.0/go.mod h1:2dB2U+fl6VrC5auRAa65UK6nqDTgUJePTuwmB9+HAnQ=
+github.com/aaronland/gomail-sender/v2 v2.0.0 h1:XCwb6UAywCtuWtalzfk3S5BVWYUAu+k2miIsCMEKPh0=
+github.com/aaronland/gomail-sender/v2 v2.0.0/go.mod h1:yjtdVCOM0mns+KuhCeCpJJOX0NRm1nz4M5GIuCEaHXM=
 github.com/aaronland/gomail/v2 v2.0.9 h1:Bsyy/Qbn56QMZbASIIpwgqqu3MABmk/zpxV/+B4bDNc=
 github.com/aaronland/gomail/v2 v2.0.9/go.mod h1:6/J6AB3C/OHLp1y0phjPtNKNoZRsBMCOmmOp5Vz1Mp8=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=

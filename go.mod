@@ -3,8 +3,8 @@ module github.com/sfomuseum/go-messenger
 go 1.25.0
 
 require (
-	github.com/aaronland/go-roster v1.0.0
-	github.com/aaronland/gomail-sender v1.0.1
+	github.com/aaronland/go-roster/v2 v2.0.0
+	github.com/aaronland/gomail-sender/v2 v2.0.0
 	github.com/aaronland/gomail/v2 v2.0.9
 	github.com/gen2brain/beeep v0.11.2
 	github.com/sfomuseum/go-flags v0.12.1

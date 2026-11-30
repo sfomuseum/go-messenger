@@ -11,7 +11,7 @@ type StdoutDeliveryAgent struct {
 
 func init() {
 	ctx := context.Background()
-	RegisterDeliveryAgent(ctx, "stdout", NewStdoutDeliveryAgent)
+	MustRegisterDeliveryAgent(ctx, "stdout", NewStdoutDeliveryAgent)
 }
 
 func NewStdoutDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {
