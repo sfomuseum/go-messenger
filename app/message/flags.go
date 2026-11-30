@@ -18,7 +18,7 @@ var from string
 
 func DefaultFlagSet() *flag.FlagSet {
 
-	agent_schemes := messenger.AgentSchemes()
+	agent_schemes := messenger.DeliveryAgentSchemes()
 	str_schemes := strings.Join(agent_schemes, ", ")
 
 	agent_desc := fmt.Sprintf("One or more known sfomuseum/go-messenger.DeliveryAgent URIs. Valid options are: %s", str_schemes)

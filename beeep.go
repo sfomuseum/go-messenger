@@ -12,7 +12,7 @@ type BeeepDeliveryAgent struct {
 
 func init() {
 	ctx := context.Background()
-	RegisterDeliveryAgent(ctx, "beeep", NewBeeepDeliveryAgent)
+	MustRegisterDeliveryAgent(ctx, "beeep", NewBeeepDeliveryAgent)
 }
 
 func NewBeeepDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {

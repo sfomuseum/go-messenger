@@ -10,7 +10,7 @@ type NullDeliveryAgent struct {
 
 func init() {
 	ctx := context.Background()
-	RegisterDeliveryAgent(ctx, "null", NewNullDeliveryAgent)
+	MustRegisterDeliveryAgent(ctx, "null", NewNullDeliveryAgent)
 }
 
 func NewNullDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {

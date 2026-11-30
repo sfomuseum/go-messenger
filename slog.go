@@ -15,7 +15,7 @@ type SlogDeliveryAgent struct {
 
 func init() {
 	ctx := context.Background()
-	RegisterDeliveryAgent(ctx, "slog", NewSlogDeliveryAgent)
+	MustRegisterDeliveryAgent(ctx, "slog", NewSlogDeliveryAgent)
 }
 
 func NewSlogDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {

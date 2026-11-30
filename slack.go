@@ -17,7 +17,7 @@ type SlackDeliveryAgent struct {
 
 func init() {
 	ctx := context.Background()
-	RegisterDeliveryAgent(ctx, "slack", NewSlackDeliveryAgent)
+	MustRegisterDeliveryAgent(ctx, "slack", NewSlackDeliveryAgent)
 }
 
 func NewSlackDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {
