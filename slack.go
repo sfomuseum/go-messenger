@@ -8,6 +8,7 @@ import (
 	"github.com/sfomuseum/go-slack"
 )
 
+// SlackDeliveryAgent delivers messages to a Slack webhook.
 type SlackDeliveryAgent struct {
 	DeliveryAgent
 	webhook *slack.Webhook
@@ -20,6 +21,7 @@ func init() {
 	MustRegisterDeliveryAgent(ctx, "slack", NewSlackDeliveryAgent)
 }
 
+// NewSlackDeliveryAgent returns a new `SlackDeliveryAgent` configured by 'uri' (with "webhook", "channel", and "from" query parameters).
 func NewSlackDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {
 
 	u, err := url.Parse(uri)
@@ -50,6 +52,7 @@ func NewSlackDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, erro
 	return a, nil
 }
 
+// DeliverMessage posts 'msg' to the configured Slack webhook, using the agent's default channel and sender when omitted.
 func (a *SlackDeliveryAgent) DeliverMessage(ctx context.Context, msg *Message) error {
 
 	channel := a.channel
@@ -68,7 +71,5 @@ func (a *SlackDeliveryAgent) DeliverMessage(ctx context.Context, msg *Message) e
 		Text:    fmt.Sprintf("[%s] %s %s", from, msg.Subject, msg.Body),
 	}
 
-	a.webhook.Post(ctx, m)
-
-	return nil
+	return a.webhook.Post(ctx, m)
 }

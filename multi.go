@@ -5,11 +5,13 @@ import (
 	"fmt"
 )
 
+// MultiDeliveryAgent delivers each message concurrently to multiple underlying `DeliveryAgent` instances.
 type MultiDeliveryAgent struct {
 	DeliveryAgent
 	agents []DeliveryAgent
 }
 
+// NewMultiDeliveryAgentWithURIs returns a `MultiDeliveryAgent` wrapping agents created from 'agent_uris'.
 func NewMultiDeliveryAgentWithURIs(ctx context.Context, agent_uris ...string) (DeliveryAgent, error) {
 
 	agents := make([]DeliveryAgent, len(agent_uris))
@@ -28,6 +30,7 @@ func NewMultiDeliveryAgentWithURIs(ctx context.Context, agent_uris ...string) (D
 	return NewMultiDeliveryAgent(ctx, agents...)
 }
 
+// NewMultiDeliveryAgent returns a `MultiDeliveryAgent` wrapping 'agents'.
 func NewMultiDeliveryAgent(ctx context.Context, agents ...DeliveryAgent) (DeliveryAgent, error) {
 
 	a := &MultiDeliveryAgent{
@@ -37,10 +40,11 @@ func NewMultiDeliveryAgent(ctx context.Context, agents ...DeliveryAgent) (Delive
 	return a, nil
 }
 
+// DeliverMessage delivers 'msg' concurrently to every configured agent, returning the first error encountered.
 func (a *MultiDeliveryAgent) DeliverMessage(ctx context.Context, msg *Message) error {
 
-	done_ch := make(chan bool)
-	err_ch := make(chan error)
+	done_ch := make(chan bool, len(a.agents))
+	err_ch := make(chan error, len(a.agents))
 
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
@@ -53,6 +57,7 @@ func (a *MultiDeliveryAgent) DeliverMessage(ctx context.Context, msg *Message) e
 
 			if err != nil {
 				err_ch <- fmt.Errorf("Failed to deliver message for %T agent, %w", agent, err)
+				return
 			}
 
 			done_ch <- true

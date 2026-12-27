@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// SlogDeliveryAgent delivers messages by writing them to the default slog logger.
 type SlogDeliveryAgent struct {
 	DeliveryAgent
 	level slog.Level
@@ -18,6 +19,7 @@ func init() {
 	MustRegisterDeliveryAgent(ctx, "slog", NewSlogDeliveryAgent)
 }
 
+// NewSlogDeliveryAgent returns a new `SlogDeliveryAgent` configured by 'uri' (optional "level": debug, info, warn, error).
 func NewSlogDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error) {
 
 	level := slog.LevelInfo
@@ -53,6 +55,7 @@ func NewSlogDeliveryAgent(ctx context.Context, uri string) (DeliveryAgent, error
 	return a, nil
 }
 
+// DeliverMessage logs 'msg' at the agent's configured slog level.
 func (a *SlogDeliveryAgent) DeliverMessage(ctx context.Context, msg *Message) error {
 
 	args := make([]any, 0)

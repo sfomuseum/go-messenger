@@ -8,17 +8,25 @@ git.sr.ht/~jackmordaunt/go-toast/wintoast
 # github.com/aaronland/go-roster/v2 v2.0.0
 ## explicit; go 1.18
 github.com/aaronland/go-roster/v2
-# github.com/aaronland/gomail-sender/v2 v2.0.0
+# github.com/aaronland/gomail-sender/v2 v2.0.1
 ## explicit; go 1.22
 github.com/aaronland/gomail-sender/v2
 # github.com/aaronland/gomail/v2 v2.0.9
 ## explicit; go 1.22
 github.com/aaronland/gomail/v2
+# github.com/ebitengine/purego v0.10.2
+## explicit; go 1.18
+github.com/ebitengine/purego
+github.com/ebitengine/purego/internal/cgo
+github.com/ebitengine/purego/internal/fakecgo
+github.com/ebitengine/purego/internal/strings
+github.com/ebitengine/purego/internal/xreflect
+github.com/ebitengine/purego/objc
 # github.com/esiqveland/notify v0.13.3
 ## explicit; go 1.13
 github.com/esiqveland/notify
-# github.com/gen2brain/beeep v0.11.2
-## explicit; go 1.21.5
+# github.com/gen2brain/beeep v0.12.0
+## explicit; go 1.21
 github.com/gen2brain/beeep
 # github.com/go-ole/go-ole v1.3.0
 ## explicit; go 1.12
@@ -26,12 +34,6 @@ github.com/go-ole/go-ole
 # github.com/godbus/dbus/v5 v5.1.0
 ## explicit; go 1.12
 github.com/godbus/dbus/v5
-# github.com/jackmordaunt/icns/v3 v3.0.1
-## explicit; go 1.21.5
-github.com/jackmordaunt/icns/v3
-# github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646
-## explicit
-github.com/nfnt/resize
 # github.com/sergeymakinen/go-bmp v1.0.0
 ## explicit; go 1.13
 github.com/sergeymakinen/go-bmp
